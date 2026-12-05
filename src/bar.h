@@ -7,16 +7,18 @@ struct bar {
   bool shown;
   bool hidden;
   bool mouse_over;
+  bool on_fullscreen_space;
 
   uint32_t sid;
   uint32_t dsid;
   uint32_t did;
   uint32_t adid;
+  uint32_t window_level;
 
   struct window window;
 };
 
-struct bar *bar_create(uint32_t did);
+struct bar *bar_create(uint32_t did, uint32_t adid);
 void bar_close_window(struct bar* bar);
 void bar_destroy(struct bar* bar);
 void bar_set_hidden(struct bar* bar, bool hidden);
